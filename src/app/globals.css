@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+/* Display/heading face from the Figma — "Season VF-Trial", a serif variable font.
+   Drop the file at public/fonts/season-vf.woff2 (a .ttf/.otf also works if you
+   update the url + format). Until then, headings fall back to a serif stack. */
+@font-face {
+  font-family: "Season VF";
+  src: url("/fonts/season-vf.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+@theme inline {
+  /* Brand palette — sourced from Figma "Genetico internal design file" */
+  --color-brand: #024385;
+  --color-navy: #00101f;
+  --color-deep: #00060c;
+  --color-tint: #ddeeff;
+  --color-accent: #5fd7cb;
+  --color-paper: #e8e6e6;
+  --color-danger: #b01616;
+  --color-success: #2b7623;
+  --color-mist: #f4f6f9;
+
+  /* Neutral palette for light sections (cards, borders, muted text) */
+  --color-surface: #f5f7fa;
+  --color-line: #e2e5e9;
+  --color-ink-muted: #6e6e73;
+  --color-ink-faint: #8b8f97;
+
+  /* Season VF is the site-wide face (per Figma). Albert Sans is the graceful
+     fallback that renders until the Season file is dropped at public/fonts/. */
+  --font-sans: "Season VF", var(--font-albert-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Season VF", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  /* next/font sets --font-jetbrains on <html>; this theme token powers
+     font-jetbrains-mono and .t-eyebrow / .t-badge. */
+  --font-jetbrains-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  --background: #00101f;
+  --foreground: #ffffff;
+  --linear-gradient-top: linear-gradient(
+    0deg,
+    var(--color-brand),
+    var(--color-navy),
+    var(--color-accent)
+  );
+
+  /* Shared blue gradients — one source of truth for bands, heroes, footer, glows.
+     Stops match footer-bg.svg (#00060C → #024385 → #DDEEFF). */
+  --gradient-brand-band: linear-gradient(
+    160deg,
+    var(--color-deep) 0%,
+    var(--color-brand) 50%,
+    #0a4989 78%,
+    var(--color-tint) 145%
+  );
+  --gradient-brand-deep: linear-gradient(
+    280deg,
+    #12325a 0%,
+    var(--color-brand) 46%,
+    var(--color-navy) 78%,
+    var(--color-navy) 100%
+  );
+  --gradient-brand-wordmark: linear-gradient(0deg, var(--color-tint), var(--color-brand));
+  --gradient-brand-glow: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-brand) 7%, transparent),
+    transparent 70%
+  );
+}
+
+/* Full-bleed blue section backgrounds */
+.bg-brand-band {
+  background-color: var(--color-deep);
+  background-image: var(--gradient-brand-band);
+}
+
+.bg-brand-deep {
+  background-color: var(--color-navy);
+  background-image: var(--gradient-brand-deep);
+}
+
+.bg-brand-glow {
+  background-image: var(--gradient-brand-glow);
+}
+
+.text-brand-wordmark {
+  background-image: linear-gradient(180deg, var(--color-mist), var(--color-brand));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.7;
+}
+/*  */
+html {
+  /* scroll-behavior: smooth; */
+}
+/*  */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  /* Season VF: SERF 0 = sans for body copy (headings opt into the serif end below). */
+  font-variation-settings: "SERF" 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Continuous logo marquee used in the Customers & Advisors strip */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ph-tier-dash-march {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.ph-tier-dash {
+  animation: ph-tier-dash-march 12s linear infinite;
+}
+
+@keyframes ph-hub-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.06);
+  }
+}
+
+.ph-hub-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ph-hub-pulse 2.8s ease-in-out infinite;
+}
+
+/* ── Typography scale ──────────────────────────────────────────────────────
+   Reusable heading styles so font, size, tracking, line-height and max-width
+   live in one place and stay consistent across every section. Sizes are fluid
+   (clamp) so they scale smoothly without per-breakpoint overrides. Colour and
+   alignment stay on the element (they differ between light/dark sections). */
+
+.mainFont {
+  font-family: var(--font-serif);
+}
+.secondaryFont {
+  font-family: var(--font-sans);
+}
+
+/*  */
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SERF" 100;
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    max-width: 52rem;
+  }
+  /*  */
+  .t-heading {
+    font-family: var(--font-display);
+    font-variation-settings: "SERF" 100;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    max-width: 53rem;
+  }
+
+  /* Heading + subhead share one visual width (shrink-wraps to the heading). */
+  .t-intro {
+    width: fit-content;
+    max-width: min(100%, 42rem);
+  }
+
+  .t-intro-lg {
+    max-width: min(100%, 52rem);
+  }
+
+  .t-intro .t-heading,
+  .t-intro .t-display {
+    max-width: none;
+  }
+
+  .t-subhead {
+    width: 0;
+    min-width: 100%;
+  }
+
+  .footer-heading {
+    font-family: var(--font-display);
+    font-variation-settings: "SERF" 100;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+  /*  */
+
+  .t-card-title {
+    font-family: var(--font-display);
+    font-variation-settings: "SERF" 100;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+}
+
+/* Eyebrows & badges — outside @layer so they beat unlayered .secondaryFont.
+   JetBrains Mono is the site-wide face for every eyebrow and badge. */
+.t-eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-family: var(--font-jetbrains-mono);
+}
+
+.t-badge {
+  font-family: var(--font-jetbrains-mono) !important;
+}
+
+.throbbing-bg {
+  background: var(--linear-gradient-top);
+  background-size: 200% 200%;
+  -webkit-animation: textGradientTop 5s ease infinite;
+  -moz-animation: textGradientTop 5s ease infinite;
+  animation: textGradientTop 5s ease infinite;
+}
+/*  */
+.throbbing-bgH {
+  background: linear-gradient(90deg, var(--color-brand), var(--color-accent));
+  background-size: 200% 200%;
+  -webkit-animation: textGradientTop 5s ease infinite;
+  -moz-animation: textGradientTop 5s ease infinite;
+  animation: textGradientTop 5s ease infinite;
+}
+.throbbing-bg2 {
+  background: linear-gradient(0deg, var(--color-brand), var(--color-accent));
+  background-size: 200% 200%;
+  -webkit-animation: textGradientTop 5s ease infinite;
+  -moz-animation: textGradientTop 5s ease infinite;
+  animation: textGradientTop 5s ease infinite;
+}
+/*  */
+.throbbing-bgBW {
+  background: linear-gradient(150deg, #ffffff20, #ffffff30, #ffffff10);
+  background-size: 200% 200%;
+  -webkit-animation: textGradientTop 5s ease infinite;
+  -moz-animation: textGradientTop 5s ease infinite;
+  animation: textGradientTop 5s ease infinite;
+}
+
+@keyframes textGradientTop {
+  0% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 50% 00%;
+  }
+}
+
+.blurig {
+  /* From https://css.glass */
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.64);
+}
+
+/* Glass CTA — frosted pill used on dark hero sections */
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 10px;
+  border: 1px solid rgba(25, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.625rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+/*  */
+
+.rotate {
+  animation: rotate 30s infinite linear;
+}
+@keyframes rotate {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+.font-jetbrains-mono {
+  @apply uppercase;
+}
